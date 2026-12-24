@@ -358,11 +358,11 @@ static const char* pe_cn_name(uint32_t id){
 		case PR_GY_CALIBRATION_X: return "校准X";
 		case PR_GY_CALIBRATION_Y: return "校准Y";
 		case PR_GY_CALIBRATION_Z: return "校准Z";
-		case PR_GY_DS4_MOTION: return "虚拟DS4动作";
+		case PR_GY_DS4_MOTION: return "虚拟PS4动作";
 		case PR_GY_DEADBAND: return "死区带宽";
 		case PR_GY_ANALOG_DEADZONE: return "摇杆自动死区";
 		case PR_CO_SWAP_BUTTONS: return "互换按键";
-		case PR_CO_EMULATE_DS4: return "虚拟DS4";
+		case PR_CO_EMULATE_DS4: return "虚拟PS4";
 		case PR_MO_MAIN_BUTTON: return "主按键";
 		case PR_MO_SYS_BUTTONS: return "系统按键";
 		case PR_MO_LIMIT_BUFFERS: return "限制缓冲";

@@ -813,7 +813,7 @@ static struct Menu menu_remap_trigger_back_touch = (Menu){
 	.entries = menu_remap_trigger_back_touch_entries};
 
 static struct MenuEntry menu_remap_trigger_gyro_entries[] = {
-	(MenuEntry){.name = "$Z FPS/镜头模式:", 			.type = HEADER_TYPE},
+	(MenuEntry){.name = "$Z 帧率/镜头模式:", 			.type = HEADER_TYPE},
 	(MenuEntry){.name = "左移", 	.icn = ICON_GY_LEFT, 		.dataUint = REMAP_GYRO_LEFT},
 	(MenuEntry){.name = "右移", 	.icn = ICON_GY_RIGHT, 		.dataUint = REMAP_GYRO_RIGHT},
 	(MenuEntry){.name = "上移", 		.icn = ICON_GY_UP, 			.dataUint = REMAP_GYRO_UP},
@@ -973,7 +973,7 @@ static struct MenuEntry menu_remap_emu_remapsv_entries[] = {
 	(MenuEntry){.name = "原生绘制触摸", 	.icn = ICON_TOUCH,			.dataUint = PR_TO_DRAW_NATIVE},
 	(MenuEntry){.name = "互换触摸板", 		.icn = ICON_BT,				.dataUint = PR_TO_SWAP},
 	(MenuEntry){.name = "互换 $[$]<>${$}", 		.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_SWAP_BUTTONS},
-	(MenuEntry){.name = "虚拟 DS4", 			.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_EMULATE_DS4},
+	(MenuEntry){.name = "虚拟 PS4 手柄", 			.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_EMULATE_DS4},
 	(MenuEntry){.name = "PS4 体感", 			.icn = ICON_GY_ROLLLEFT,	.dataUint = PR_GY_DS4_MOTION},
 	(MenuEntry){.name = "死区带宽", 			.icn = ICON_GY_ROLLRIGHT,	.dataUint = PR_GY_DEADBAND}};
 static struct Menu menu_remap_emu_remapsv = (Menu){

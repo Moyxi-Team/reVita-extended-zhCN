@@ -34,7 +34,7 @@ void onButton_gyro(uint32_t btn){
 
 static struct MenuEntry menu_gyro_entries[] = {
 	(MenuEntry){.name = "通用", .type = HEADER_TYPE},
-	(MenuEntry){.name = "$t 使用 DS34Motion", .dataPE = &profile.entries[PR_GY_DS4_MOTION]},
+	(MenuEntry){.name = "$t 使用 DS34 体感", .dataPE = &profile.entries[PR_GY_DS4_MOTION]},
 	(MenuEntry){.name = "$u 摇杆自动死区", .dataPE = &profile.entries[PR_GY_ANALOG_DEADZONE]},
 	(MenuEntry){.name = "$Q 死区带宽", .dataPE = &profile.entries[PR_GY_DEADBAND], .dataPEStr = STR_DEADBAND},
 	(MenuEntry){.name = "灵敏度", .type = HEADER_TYPE},
