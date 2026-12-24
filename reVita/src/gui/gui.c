@@ -43,7 +43,7 @@ const char* STR_BTN_S[HW_BUTTONS_NUM] = {
 	"$t", "$y", "$h" 
 };
 const char* STR_YN[2] = {
-	"No", "Yes"
+	"否", "是"
 };
 const char* STR_SWITCH[2] = {
 	"$@$#", "$~$`"

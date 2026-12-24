@@ -8,7 +8,7 @@
 char* STR_MAIN_BUTTON[] = {
 	"$C/$X",
 	"$X/$C",
-	"System default"
+	"跟随系统"
 };
 
 void onButton_more(uint32_t btn){

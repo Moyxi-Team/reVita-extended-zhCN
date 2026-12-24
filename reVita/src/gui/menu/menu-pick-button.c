@@ -66,8 +66,8 @@ static struct MenuEntry menu_pick_button_entries[] = {
 	(MenuEntry){.name = "音量 -", .icn = ICON_BTN_VOLDOWN, 	.dataUint = SCE_CTRL_VOLDOWN},
 	(MenuEntry){.name = "电源", 	.icn = ICON_BTN_POWER, 		.dataUint = SCE_CTRL_POWER},
 	(MenuEntry){.name = "PS", 		.icn = ICON_BTN_PS, 		.dataUint = SCE_CTRL_PSBUTTON},
-	(MenuEntry){.name = "DS4 触摸板",.icn = ICON_BTN_DS4TOUCH, 	.dataUint = SCE_CTRL_TOUCHPAD},
-	(MenuEntry){.name = "DS5 麦克风",	.icn = ICON_MIC, 			.dataUint = SCE_CTRL_MIC},
+	(MenuEntry){.name = "PS4 触摸板",.icn = ICON_BTN_DS4TOUCH, 	.dataUint = SCE_CTRL_TOUCHPAD},
+	(MenuEntry){.name = "PS5 麦克风",	.icn = ICON_MIC, 			.dataUint = SCE_CTRL_MIC},
 	(MenuEntry){.name = "耳机",.icn = ICON_HEADPHONES, 	.dataUint = SCE_CTRL_HEADPHONE}};
 static struct Menu menu_pick_button = (Menu){
 	.id = MENU_PICK_BUTTON_ID, 

@@ -9,9 +9,9 @@
 #define COMMAND_TYPE        -4
 
 char* STR_DEADBAND[3] = {
-	"Disable",
-	"Enable", 
-	"Game default" 
+	"关闭",
+	"开启", 
+	"跟随游戏" 
 };
 
 void onButton_gyro(uint32_t btn){

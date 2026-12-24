@@ -9,12 +9,12 @@
 #include "menu.h"
 
 char* getControllerName(int id){
-	if 		(id == 	SCE_CTRL_TYPE_UNPAIRED) return "Unpaired";
-	else if (id == 	SCE_CTRL_TYPE_PHY) 		return "Physical VITA";
-	else if (id == 	SCE_CTRL_TYPE_VIRT) 	return "Virtual PSTV";
-	else if (id == 	SCE_CTRL_TYPE_DS3) 		return "DualShock 3";
-	else if (id == 	SCE_CTRL_TYPE_DS4) 		return "DualShock 4";
-	else 									return "Unknown";
+	if 		(id == 	SCE_CTRL_TYPE_UNPAIRED) return "未连接";
+	else if (id == 	SCE_CTRL_TYPE_PHY) 		return "本机手柄";
+	else if (id == 	SCE_CTRL_TYPE_VIRT) 	return "虚拟手柄";
+	else if (id == 	SCE_CTRL_TYPE_DS3) 		return "PS3 手柄";
+	else if (id == 	SCE_CTRL_TYPE_DS4) 		return "PS4 手柄";
+	else 									return "未知";
 }
 
 void onButton_controller(uint32_t btn){
@@ -48,7 +48,7 @@ void onDraw_controller(uint menuY){
 
 static struct MenuEntry menu_controllers_entries[] = {
 	(MenuEntry){.name = "$[ 互换 $,$.<>${$}", 		.dataPE = &profile.entries[PR_CO_SWAP_BUTTONS]},
-	(MenuEntry){.name = "$t Vita 虚拟 DS4", 	.dataPE = &profile.entries[PR_CO_EMULATE_DS4]}};
+	(MenuEntry){.name = "$t 虚拟 PS4 手柄", 	.dataPE = &profile.entries[PR_CO_EMULATE_DS4]}};
 static struct Menu menu_controller = (Menu){
 	.id = MENU_CONTROLLER_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,

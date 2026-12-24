@@ -27,7 +27,7 @@ void onButton_hotkeys(uint32_t btn){
 }
 
 static struct MenuEntry menu_hotkeys_entries[] = {
-	(MenuEntry){.name = "reVita Extended", 				.type = HEADER_TYPE},
+	(MenuEntry){.name = "reVita 扩展版", 				.type = HEADER_TYPE},
 	(MenuEntry){.name = "打开菜单", 			.dataPEButton = &hotkeys[HOTKEY_MENU]},
 	(MenuEntry){.name = "安全启动", 			.dataPEButton = &hotkeys[HOTKEY_SAFE_START]},
 	(MenuEntry){.name = "切换状态", 		.dataPEButton = &hotkeys[HOTKEY_REMAPS_TOOGLE]},

@@ -6,8 +6,8 @@
 #include "menu.h"
 
 char* STR_THEME[THEME__NUM] = {
-	"DARK",
-	"LIGHT"
+	"深色",
+	"浅色"
 };
 
 void onButton_popup(uint32_t btn){

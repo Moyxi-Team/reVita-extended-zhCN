@@ -144,7 +144,7 @@ void generateRemapActionName(char* str, struct RemapAction* ra){
 		case REMAP_TYPE_ICON_ACTIONS:
 			switch (ra->action){
 				case REMAP_ICON_DRAW: {
-					strcat(str, "Draw Icon $");
+					strcat(str, "绘制图标 $");
 					char iconDraw[2];
 					iconDraw[0] = (char)((uint8_t)ra->param.btn);
 					iconDraw[1] = '\0';
@@ -155,14 +155,14 @@ void generateRemapActionName(char* str, struct RemapAction* ra){
 					break;
 				}
 				case REMAP_ICON_REMOVE: {
-					strcat(str, "Remove Icon $");
+					strcat(str, "删除图标 $");
 					char iconRemove[2];
 					iconRemove[0] = (char)((uint8_t)ra->param.btn);
 					iconRemove[1] = '\0';
 					strcat(str, iconRemove);
 					break;
 				}
-				case REMAP_ICON_REMOVE_ALL: strcat(str, "Remove All Icons"); break;
+				case REMAP_ICON_REMOVE_ALL: strcat(str, "删除全部图标"); break;
 				default: break;
 			}
 			break;
@@ -758,7 +758,7 @@ static struct Menu menu_remap = (Menu){
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$X 配置 > 映射规则", 
 	.footer = 	"$C选择 $S禁用 $T传导 $;移除"
-				"${STICKY $}TURBO         $XBACK $:CLOSE",
+				"${粘滞 $}连发         $X返回 $:关闭",
 	.onButton = onButton_remap,
 	.onDraw = onDraw_remap,
 	.onBuild = onBuild_remap,
@@ -974,11 +974,11 @@ static struct MenuEntry menu_remap_emu_remapsv_entries[] = {
 	(MenuEntry){.name = "互换触摸板", 		.icn = ICON_BT,				.dataUint = PR_TO_SWAP},
 	(MenuEntry){.name = "互换 $[$]<>${$}", 		.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_SWAP_BUTTONS},
 	(MenuEntry){.name = "虚拟 DS4", 			.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_EMULATE_DS4},
-	(MenuEntry){.name = "DS4Motion", 			.icn = ICON_GY_ROLLLEFT,	.dataUint = PR_GY_DS4_MOTION},
+	(MenuEntry){.name = "PS4 体感", 			.icn = ICON_GY_ROLLLEFT,	.dataUint = PR_GY_DS4_MOTION},
 	(MenuEntry){.name = "死区带宽", 			.icn = ICON_GY_ROLLRIGHT,	.dataUint = PR_GY_DEADBAND}};
 static struct Menu menu_remap_emu_remapsv = (Menu){
 	.id = MENU_REMAP_EMU_REMAPSV_ID, 
-	.name = "$! REMAPSV2 配置选项",
+	.name = "$! 兼容配置选项",
 	.footer = 	"$C选择                 $X返回 $:关闭",
 	.onButton = onButton_remapEmuActions,
 	.num = SIZE(menu_remap_emu_remapsv_entries),

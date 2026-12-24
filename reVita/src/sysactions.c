@@ -46,7 +46,7 @@ void brightnessPopup(){
     int percentage = brightnessLevel / ((0xFFFF - 21) / 100);
     char header[40];
     char message[40] = "\0";
-	sprintf(header, "Brightness: %i%%", percentage);
+	sprintf(header, "亮度: %i%%", percentage);
     for (int i = 0; i < 20; i++){
         strcat(message, i * 5 < percentage ? "|" : "-");
     }
