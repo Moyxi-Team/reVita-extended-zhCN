@@ -99,6 +99,7 @@ typedef struct Menu{
 typedef void (*onDrawEntryF)(int x, int y, struct MenuEntry* me, bool isSelected, bool hasHeaders);
 typedef struct MenuEntry{
 	char* name;
+	char* desc;		//底部说明文字（底部提示需滚动时轮播显示），可为 NULL
 	int32_t type;
 	ICON_ID icn;
 	onDrawEntryF onDraw;

@@ -13,9 +13,9 @@ void onButton_turbo(uint32_t btn){
 }
 
 static struct MenuEntry menu_turbo_entries[] = {
-	(MenuEntry){.name = "慢", 	.icn = ICON_TURBO_SLOW,  	.dataPE = &profile.entries[PR_TU_SLOW]},
-	(MenuEntry){.name = "中", 	.icn = ICON_TURBO_MED,  	.dataPE = &profile.entries[PR_TU_MEDIUM]},
-	(MenuEntry){.name = "快", 	.icn = ICON_TURBO_FAST,  	.dataPE = &profile.entries[PR_TU_FAST]}};
+	(MenuEntry){.name = "慢", .desc = "连发速度：慢，按住按键时触发间隔最长", 	.icn = ICON_TURBO_SLOW,  	.dataPE = &profile.entries[PR_TU_SLOW]},
+	(MenuEntry){.name = "中", .desc = "连发速度：中，触发间隔适中", 	.icn = ICON_TURBO_MED,  	.dataPE = &profile.entries[PR_TU_MEDIUM]},
+	(MenuEntry){.name = "快", .desc = "连发速度：快，按住按键时触发间隔最短", 	.icn = ICON_TURBO_FAST,  	.dataPE = &profile.entries[PR_TU_FAST]}};
 static struct Menu menu_turbo = (Menu){
 	.id = MENU_TURBO_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,

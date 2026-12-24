@@ -53,11 +53,11 @@ void onButton_settings(uint32_t btn){
 }
 
 struct MenuEntry menu_settings_entries[] = {
-	(MenuEntry){.name = "插件已启用", 			.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_REMAP_ENABLED]},
-	(MenuEntry){.name = "关闭时保存配置", 	.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_AUTOSAVE]},
-	(MenuEntry){.name = "动画", 				.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_ANIMATION]},
-	(MenuEntry){.name = "传导热键", 		.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_NONINTRUSIVE_HOTKEYS]},
-	(MenuEntry){.name = "主题", 					.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_THEME], .dataPEStr = STR_THEME}};
+	(MenuEntry){.name = "插件已启用", .desc = "总开关：关闭后插件不再接管按键", 			.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_REMAP_ENABLED]},
+	(MenuEntry){.name = "关闭时保存配置", .desc = "关闭菜单时自动保存当前配置", 	.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_AUTOSAVE]},
+	(MenuEntry){.name = "动画", .desc = "菜单开关动画，关闭可加快响应", 				.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_ANIMATION]},
+	(MenuEntry){.name = "传导热键", .desc = "热键不拦截游戏按键，避免影响操作", 		.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_NONINTRUSIVE_HOTKEYS]},
+	(MenuEntry){.name = "主题", .desc = "菜单配色：深色或浅色", 					.icn = ICON_MENU_SETTINGS,  .dataPE = &settings[SETT_THEME], .dataPEStr = STR_THEME}};
 static struct Menu menu_settings = (Menu){
 	.id = MENU_SETT_ID, 
 	.parent = MENU_MAIN_SETTINGS_ID,
@@ -70,16 +70,16 @@ static struct Menu menu_settings = (Menu){
 
 static struct MenuEntry menu_popup_entries[] = {
 	(MenuEntry){.name = "通用", 			.type = HEADER_TYPE},
-	(MenuEntry){.name = "允许弹窗", 	.dataPE = &settings[POP_ALL]},
+	(MenuEntry){.name = "允许弹窗", .desc = "总开关：关闭后不显示任何弹窗", 	.dataPE = &settings[POP_ALL]},
 	(MenuEntry){.name = "逐项弹窗开关", 	.type = HEADER_TYPE},
-	(MenuEntry){.name = "开关 RemaPSV2", 	.dataPE = &settings[POP_REVITA]},
-	(MenuEntry){.name = "RemaPSV2 就绪", 	.dataPE = &settings[POP_READY]},
-	(MenuEntry){.name = "RemaPSV2 加载中", .dataPE = &settings[POP_LOADING]},
-	(MenuEntry){.name = "配置保存", 	.dataPE = &settings[POP_SAVE]},
-	(MenuEntry){.name = "配置加载", 	.dataPE = &settings[POP_LOAD]},
-	(MenuEntry){.name = "切换副配置", .dataPE = &settings[POP_SECONDARY]},
-	(MenuEntry){.name = "亮度", 		.dataPE = &settings[POP_BRIGHTNESS]},
-	(MenuEntry){.name = "结束应用", .dataPE = &settings[POP_KILL]}};
+	(MenuEntry){.name = "开关 RemaPSV2", .desc = "映射开关状态变化时提示", 	.dataPE = &settings[POP_REVITA]},
+	(MenuEntry){.name = "RemaPSV2 就绪", .desc = "映射功能就绪时提示", 	.dataPE = &settings[POP_READY]},
+	(MenuEntry){.name = "RemaPSV2 加载中", .desc = "映射功能加载中提示", .dataPE = &settings[POP_LOADING]},
+	(MenuEntry){.name = "配置保存", .desc = "保存配置成功后的提示", 	.dataPE = &settings[POP_SAVE]},
+	(MenuEntry){.name = "配置加载", .desc = "加载配置成功后的提示", 	.dataPE = &settings[POP_LOAD]},
+	(MenuEntry){.name = "切换副配置", .desc = "切换副配置后的提示", .dataPE = &settings[POP_SECONDARY]},
+	(MenuEntry){.name = "亮度", .desc = "调节屏幕亮度时的提示", 		.dataPE = &settings[POP_BRIGHTNESS]},
+	(MenuEntry){.name = "结束应用", .desc = "结束应用前的提示", .dataPE = &settings[POP_KILL]}};
 static struct Menu menu_popup = (Menu){
 	.id = MENU_POPUP_ID, 
 	.parent = MENU_MAIN_SETTINGS_ID,

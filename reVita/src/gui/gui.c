@@ -29,6 +29,7 @@ typedef struct BtnInfo{
 BtnInfo btns[HW_BUTTONS_NUM];
 
 static uint32_t ticker;
+static int64_t tickFooter = 0;	//底部提示轮播起点（光标或菜单变化时重置）
 
 //Active emulated touchpoints
 static EmulatedTouch et[SCE_TOUCH_PORT_MAX_NUM];
@@ -394,57 +395,149 @@ void drawHeader(){
 	else 
 		rendererv_drawString(L_0, 3, gui_menu->name);
 }
+/* ===== 底部提示渲染 =====
+ * 规则：
+ *  1) 一屏能完整显示 -> 整行显示，不滚动；
+ *  2) 超宽 -> 按“完整按键提示项”分页轮播（不切断任何按键提示项，切换不丢项）；
+ *  3) 轮播时额外插入当前选中项的说明文字（MenuEntry.desc），与按键提示交替显示。 */
+#define FOOTER_MAX_PAGES 12
+
+typedef struct FooterSlice{
+	int start;
+	int end;
+} FooterSlice;
+
+/* 以“空格”为界把提示串打包成若干页，每页显示宽度不超过 STR_SIZE 格 */
+static int footerSplit(const char* s, FooterSlice* pages, int maxPages){
+	int n = (int)strlen(s);
+	int i = 0, count = 0;
+	int curStart = -1, curCells = 0;
+
+	while (i < n){
+		while (i < n && s[i] == ' ') i++;
+		if (i >= n) break;
+
+		int tokStart = i, tokCells = 0;
+		while (i < n && s[i] != ' '){
+			unsigned char c = (unsigned char)s[i];
+			if (c == '$' && i + 1 < n){ tokCells += 2; i += 2; }			//$x 图标占 2 格
+			else if (c >= 0xE0 && i + 2 < n){ tokCells += 1; i += 3; }	//UTF-8 汉字占 1 格
+			else { tokCells += 1; i++; }
+		}
+
+		if (curStart < 0){
+			curStart = tokStart;
+			curCells = tokCells;
+		} else if (curCells + 1 + tokCells > STR_SIZE){
+			int e = tokStart;
+			while (e > curStart && s[e - 1] == ' ') e--;
+			if (count < maxPages){ pages[count].start = curStart; pages[count].end = e; count++; }
+			curStart = tokStart;
+			curCells = tokCells;
+		} else {
+			curCells += 1 + tokCells;
+		}
+	}
+	if (curStart >= 0 && count < maxPages){
+		int e = n;
+		while (e > curStart && s[e - 1] == ' ') e--;
+		pages[count].start = curStart;
+		pages[count].end = e;
+		count++;
+	}
+	return count;
+}
+
+/* 说明文字超宽时按格截断（不切断 UTF-8 字节） */
+static const char* footerFitDesc(const char* desc){
+	static char dbuf[160];
+	if (cn_display_len(desc) <= STR_SIZE) return desc;
+
+	int n = (int)strlen(desc), k = 0, out = 0, cells = 0;
+	while (k < n){
+		unsigned char c = (unsigned char)desc[k];
+		int step = 1, cellsUsed = 1;
+		if (c == '$' && k + 1 < n){ step = 2; cellsUsed = 2; }
+		else if (c >= 0xE0 && k + 2 < n){ step = 3; }
+		if (cells + cellsUsed > STR_SIZE) break;
+		if (out + step >= (int)sizeof(dbuf)) break;
+		memcpy(&dbuf[out], &desc[k], step);
+		out += step;
+		k += step;
+		cells += cellsUsed;
+	}
+	dbuf[out] = '\0';
+	return dbuf;
+}
+
 void drawFooter(){
 	rendererv_drawRectangle(0, UI_HEIGHT - (HEADER_HEIGHT - 1), UI_WIDTH, HEADER_HEIGHT - 1, theme[COLOR_BG_HEADER]);//BG
 	rendererv_drawRectangle(0, UI_HEIGHT - HEADER_HEIGHT, UI_WIDTH, 1, theme[isSafeBoot ? COLOR_ACTIVE : COLOR_HEADER]);//Separator
-	if (gui_menu->footer){
-		/* 页脚提示文案按“圆圈确认”撰写；若当前为叉键确认，则互换 $X/$C 图标 */
-		char fbuf[256];
-		const char* fstr = gui_menu->footer;
-		if (!gui_isCircleConfirm()){
-			size_t fl = strlen(fstr);
-			if (fl > sizeof(fbuf) - 1) fl = sizeof(fbuf) - 1;
-			memcpy(fbuf, fstr, fl);
-			fbuf[fl] = '\0';
-			for (size_t p = 0; p + 1 < fl; p++){
-				if (fbuf[p] == '$'){
-					if (fbuf[p + 1] == 'X') fbuf[p + 1] = 'C';
-					else if (fbuf[p + 1] == 'C') fbuf[p + 1] = 'X';
-					p++;
-				}
+	if (!gui_menu->footer) return;
+
+	/* 页脚提示文案按“圆圈确认”撰写；若当前为叉键确认，则互换 $X/$C 图标 */
+	char fbuf[256];
+	const char* fstr = gui_menu->footer;
+	if (!gui_isCircleConfirm()){
+		size_t fl = strlen(fstr);
+		if (fl > sizeof(fbuf) - 1) fl = sizeof(fbuf) - 1;
+		memcpy(fbuf, fstr, fl);
+		fbuf[fl] = '\0';
+		for (size_t p = 0; p + 1 < fl; p++){
+			if (fbuf[p] == '$'){
+				if (fbuf[p + 1] == 'X') fbuf[p + 1] = 'C';
+				else if (fbuf[p + 1] == 'C') fbuf[p + 1] = 'X';
+				p++;
 			}
-			fstr = fbuf;
 		}
-		rendererv_setColor(theme[isSafeBoot ? COLOR_ACTIVE : COLOR_HEADER]);
-		int totalCells = cn_display_len(fstr);
-		if (totalCells <= STR_SIZE){
-			rendererv_drawString(L_0, UI_HEIGHT-HEADER_HEIGHT + 4, fstr);
-		} else {
-			int strNum = (totalCells - 1) / STR_SIZE + 1;
-			int strIdx = ((ksceKernelGetSystemTimeWide() - tickMenuOpen) % (strNum * DELAY_FOOTER)) / DELAY_FOOTER;
-			int segStart = strIdx * STR_SIZE;
-			int segEnd = segStart + STR_SIZE;
-			char sub[STR_SIZE * 3 + 1];
-			int out = 0, cellIdx = 0;
-			size_t n = strlen(fstr);
-			size_t k = 0;
-			while (k < n && cellIdx < segEnd){
-				unsigned char c = (unsigned char)fstr[k];
-				size_t step = 1;
-				if (c == '$' && k + 1 < n) step = 2;
-				else if (c >= 0xE0 && k + 2 < n) step = 3;
-				if (cellIdx >= segStart && out + (int)step < (int)sizeof(sub)){
-					memcpy(&sub[out], &fstr[k], step);
-					out += (int)step;
-				}
-				cellIdx++;
-				k += step;
-			}
-			sub[out] = '\0';
-			rendererv_drawString(L_0, UI_HEIGHT-HEADER_HEIGHT + 4, sub);
-		}
+		fstr = fbuf;
 	}
+
+	/* 光标/菜单变化时重置轮播计时，避免说明页延迟出现 */
+	static enum MENU_ID lastMenu = MENU_ID__NUM;
+	static int lastIdx = -1;
+	if (gui_menu->id != lastMenu || (int)gui_menu->idx != lastIdx){
+		lastMenu = gui_menu->id;
+		lastIdx = (int)gui_menu->idx;
+		tickFooter = ksceKernelGetSystemTimeWide();
+	}
+
+	rendererv_setColor(theme[isSafeBoot ? COLOR_ACTIVE : COLOR_HEADER]);
+	int y = UI_HEIGHT - HEADER_HEIGHT + 4;
+
+	FooterSlice pages[FOOTER_MAX_PAGES];
+	int numPages = footerSplit(fstr, pages, FOOTER_MAX_PAGES);
+	if (numPages <= 1){
+		rendererv_drawString(L_0, y, fstr);
+		return;
+	}
+
+	const char* desc = NULL;
+	if (gui_menu->entries != NULL && gui_menu->idx < gui_menu->num)
+		desc = gui_menu->entries[gui_menu->idx].desc;
+	bool hasDesc = (desc != NULL && desc[0] != '\0');
+	if (hasDesc) desc = footerFitDesc(desc);
+
+	int slots = numPages + (hasDesc ? 1 : 0);
+	int64_t now = ksceKernelGetSystemTimeWide();
+	int slot = (int)(((now - tickFooter) % ((int64_t)slots * DELAY_FOOTER)) / DELAY_FOOTER);
+	if (slot < 0) slot = 0;
+
+	if (hasDesc && slot >= numPages){
+		rendererv_drawString(L_0, y, desc);
+		return;
+	}
+
+	FooterSlice* pg = &pages[slot];
+	char sub[128];
+	int len = pg->end - pg->start;
+	if (len <= 0) return;
+	if (len > (int)sizeof(sub) - 1) len = (int)sizeof(sub) - 1;
+	memcpy(sub, fstr + pg->start, len);
+	sub[len] = '\0';
+	rendererv_drawString(L_0, y, sub);
 }
+
 void drawIndent(){
 	int y = (gui_menu->idx - gui_calcStartingIndex(gui_menu->idx, gui_menu->num, gui_lines, BOTTOM_OFFSET)) * CHA_H
 		+ HEADER_HEIGHT + CHA_H / 2;

@@ -19,12 +19,12 @@ void onButton_more(uint32_t btn){
 }
 
 static struct MenuEntry menu_more_entries[] = {
-	(MenuEntry){.name = "启用系统按键 （破解方式）", .icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_SYS_BUTTONS]},
-	(MenuEntry){.name = "缓冲限1 （破解方式）", 	.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_LIMIT_BUFFERS]},
-	(MenuEntry){.name = "确定/取消键",			.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_MAIN_BUTTON], .dataPEStr = STR_MAIN_BUTTON},
-	(MenuEntry){.name = "延迟启动", 				.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_DELAY_START]},
-	(MenuEntry){.name = "防闪屏", 				.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_NO_FLICKER]},
-	(MenuEntry){.name = "关闭时清屏", 		.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_BLANK_FRAME]}};
+	(MenuEntry){.name = "可拦截系统按键（慎用）", .desc = "开启后插件可接管系统按键，用于映射 PS 键", .icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_SYS_BUTTONS]},
+	(MenuEntry){.name = "按键缓冲限1帧（慎用）", .desc = "按键缓冲只保留最新 1 帧，降低延迟", 	.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_LIMIT_BUFFERS]},
+	(MenuEntry){.name = "确定/取消键", .desc = "选择圆圈或叉键作为确定键，可跟随系统",			.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_MAIN_BUTTON], .dataPEStr = STR_MAIN_BUTTON},
+	(MenuEntry){.name = "延迟启动", .desc = "插件延后生效，避免开机时与系统冲突", 				.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_DELAY_START]},
+	(MenuEntry){.name = "防闪屏", .desc = "开关菜单时防止画面闪烁，个别游戏可关闭", 				.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_NO_FLICKER]},
+	(MenuEntry){.name = "关闭时清屏", .desc = "关闭菜单后清空一帧画面，消除残影", 		.icn = ICON_CONFIG, .dataPE = &profile.entries[PR_MO_BLANK_FRAME]}};
 static struct Menu menu_more = (Menu){
 	.id = MENU_MORE_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,

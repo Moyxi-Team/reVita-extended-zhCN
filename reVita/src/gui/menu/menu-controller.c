@@ -47,8 +47,8 @@ void onDraw_controller(uint menuY){
 }
 
 static struct MenuEntry menu_controllers_entries[] = {
-	(MenuEntry){.name = "$[ 互换 $,$.<>${$}", 		.dataPE = &profile.entries[PR_CO_SWAP_BUTTONS]},
-	(MenuEntry){.name = "$t 虚拟 PS4 手柄", 	.dataPE = &profile.entries[PR_CO_EMULATE_DS4]}};
+	(MenuEntry){.name = "$[ 互换 $,$.<>${$}", .desc = "互换按键与方向键、摇杆的对应关系", 		.dataPE = &profile.entries[PR_CO_SWAP_BUTTONS]},
+	(MenuEntry){.name = "$t 虚拟 PS4 手柄", .desc = "把 PSV 按键模拟成 PS4 手柄输出", 	.dataPE = &profile.entries[PR_CO_EMULATE_DS4]}};
 static struct Menu menu_controller = (Menu){
 	.id = MENU_CONTROLLER_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,

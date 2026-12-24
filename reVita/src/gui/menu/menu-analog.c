@@ -18,12 +18,12 @@ static struct MenuEntry menu_analog_entries[] = {
 	// (MenuEntry){.name = "通用", .type = HEADER_TYPE},
 	// (MenuEntry){.name = "摇杆宽域模式", .icn = ICON_LS_UP,  .dataPE = &profile.entries[PR_AN_MODE_WIDE]},
 	(MenuEntry){.name = "摇杆死区", .type = HEADER_TYPE},
-	(MenuEntry){.name = "左摇杆", .icn = ICON_LS_UP,  .dataPE = &profile.entries[PR_AN_LEFT_DEADZONE]},
-	(MenuEntry){.name = "左摇杆 - X 轴", .icn = ICON_LS_LEFT,  .dataPE = &profile.entries[PR_AN_LEFT_DEADZONE_X]},
-	(MenuEntry){.name = "左摇杆 - Y 轴", .icn = ICON_LS_UP,.dataPE = &profile.entries[PR_AN_LEFT_DEADZONE_Y]},
-	(MenuEntry){.name = "右摇杆", .icn = ICON_RS_UP,  .dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE]},
-	(MenuEntry){.name = "右摇杆 - X 轴", .icn = ICON_RS_LEFT,  .dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE_X]},
-	(MenuEntry){.name = "右摇杆 - Y 轴", .icn = ICON_RS_UP,.dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE_Y]}};
+	(MenuEntry){.name = "左摇杆", .desc = "左摇杆整体死区，越大越不易漂移", .icn = ICON_LS_UP,  .dataPE = &profile.entries[PR_AN_LEFT_DEADZONE]},
+	(MenuEntry){.name = "左摇杆 - X 轴", .desc = "左摇杆横向死区", .icn = ICON_LS_LEFT,  .dataPE = &profile.entries[PR_AN_LEFT_DEADZONE_X]},
+	(MenuEntry){.name = "左摇杆 - Y 轴", .desc = "左摇杆纵向死区", .icn = ICON_LS_UP,.dataPE = &profile.entries[PR_AN_LEFT_DEADZONE_Y]},
+	(MenuEntry){.name = "右摇杆", .desc = "右摇杆整体死区，越大越不易漂移", .icn = ICON_RS_UP,  .dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE]},
+	(MenuEntry){.name = "右摇杆 - X 轴", .desc = "右摇杆横向死区", .icn = ICON_RS_LEFT,  .dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE_X]},
+	(MenuEntry){.name = "右摇杆 - Y 轴", .desc = "右摇杆纵向死区", .icn = ICON_RS_UP,.dataPE = &profile.entries[PR_AN_RIGHT_DEADZONE_Y]}};
 static struct Menu menu_analog = (Menu){
 	.id = MENU_ANALOG_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
