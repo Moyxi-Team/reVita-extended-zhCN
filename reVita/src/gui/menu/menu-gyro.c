@@ -58,8 +58,8 @@ static struct Menu menu_gyro = (Menu){
 	.id = MENU_GYRO_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$Q 配置 > 陀螺仪", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_gyro,
 	.num = SIZE(menu_gyro_entries), 
 	.entries = menu_gyro_entries};

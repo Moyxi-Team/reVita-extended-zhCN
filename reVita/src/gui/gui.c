@@ -17,6 +17,7 @@
 #define DELAY_LONGPRESS   	(400##000)	// 0.400 sec
 #define DELAY_REPEAT   		 (60##000)	// 0.070 sec
 #define DELAY_FOOTER   	 (2##500##000)	// 2     sec
+#define DELAY_FOOTER_DESC (4##000##000)	// 说明页停留 4 sec
 #define TIME_MUTE_KEYS   (1##000##000)	// 0.333 sec
 
 typedef struct BtnInfo{
@@ -407,6 +408,31 @@ typedef struct FooterSlice{
 	int end;
 } FooterSlice;
 
+/* 提示串归一化：连续空格压成 1 个，去掉首尾空格；$x 图标整对保留 */
+static void footerNormalize(const char* src, char* dst, int cap){
+	int out = 0, lastSpace = 0;
+	for (int i = 0; src[i] != '\0' && out < cap - 3; i++){
+		unsigned char c = (unsigned char)src[i];
+		if (c == '$' && src[i + 1] != '\0'){
+			dst[out++] = src[i];
+			dst[out++] = src[i + 1];
+			i++;
+			lastSpace = 0;
+			continue;
+		}
+		if (c == ' '){
+			if (out == 0 || lastSpace) continue;
+			dst[out++] = ' ';
+			lastSpace = 1;
+			continue;
+		}
+		dst[out++] = src[i];
+		lastSpace = 0;
+	}
+	while (out > 0 && dst[out - 1] == ' ') out--;
+	dst[out] = '\0';
+}
+
 /* 以“空格”为界把提示串打包成若干页，每页显示宽度不超过 STR_SIZE 格 */
 static int footerSplit(const char* s, FooterSlice* pages, int maxPages){
 	int n = (int)strlen(s);
@@ -506,22 +532,40 @@ void drawFooter(){
 	int y = UI_HEIGHT - HEADER_HEIGHT + 4;
 
 	FooterSlice pages[FOOTER_MAX_PAGES];
-	int numPages = footerSplit(fstr, pages, FOOTER_MAX_PAGES);
-	if (numPages <= 1){
-		rendererv_drawString(L_0, y, fstr);
-		return;
-	}
+	/* 归一化：把原串里大量对齐空格压成单个，避免“返回/关闭”被推到屏外 */
+	char nbuf[256];
+	footerNormalize(fstr, nbuf, sizeof(nbuf));
+	int numPages = footerSplit(nbuf, pages, FOOTER_MAX_PAGES);
+	if (numPages < 1) return;
 
 	const char* desc = NULL;
-	if (gui_menu->entries != NULL && gui_menu->idx < gui_menu->num)
-		desc = gui_menu->entries[gui_menu->idx].desc;
+	if (gui_menu->entries != NULL && gui_menu->idx < gui_menu->num){
+		MenuEntry* me = &gui_menu->entries[gui_menu->idx];
+		if (me->descBuf != NULL && me->descBuf[0] != '\0') desc = me->descBuf;
+		else desc = me->desc;
+	}
 	bool hasDesc = (desc != NULL && desc[0] != '\0');
 	if (hasDesc) desc = footerFitDesc(desc);
 
 	int slots = numPages + (hasDesc ? 1 : 0);
+	if (slots <= 1){
+		rendererv_drawString(L_0, y, nbuf);
+		return;
+	}
+
+	/* 时间轴：按键提示页各占 DELAY_FOOTER，说明页占 DELAY_FOOTER_DESC */
 	int64_t now = ksceKernelGetSystemTimeWide();
-	int slot = (int)(((now - tickFooter) % ((int64_t)slots * DELAY_FOOTER)) / DELAY_FOOTER);
-	if (slot < 0) slot = 0;
+	int64_t t = now - tickFooter;
+	int64_t period = (int64_t)numPages * DELAY_FOOTER + (hasDesc ? DELAY_FOOTER_DESC : 0);
+	if (period <= 0) period = DELAY_FOOTER;
+	t %= period;
+	if (t < 0) t = 0;
+	int slot = 0;
+	int64_t acc = 0;
+	for (int i = 0; i < slots; i++){
+		acc += (i < numPages) ? (int64_t)DELAY_FOOTER : (int64_t)DELAY_FOOTER_DESC;
+		if (t < acc){ slot = i; break; }
+	}
 
 	if (hasDesc && slot >= numPages){
 		rendererv_drawString(L_0, y, desc);
@@ -533,7 +577,7 @@ void drawFooter(){
 	int len = pg->end - pg->start;
 	if (len <= 0) return;
 	if (len > (int)sizeof(sub) - 1) len = (int)sizeof(sub) - 1;
-	memcpy(sub, fstr + pg->start, len);
+	memcpy(sub, nbuf + pg->start, len);
 	sub[len] = '\0';
 	rendererv_drawString(L_0, y, sub);
 }

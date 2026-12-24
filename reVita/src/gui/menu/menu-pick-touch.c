@@ -226,14 +226,14 @@ void onDraw_pickTouchZone(uint menuY){
 }
 
 static struct MenuEntry menu_pick_touch_point_entries[] = {
-	(MenuEntry){.name = "点 X", .dataUint = POINT_1_X},
-	(MenuEntry){.name = "      y", .dataUint = POINT_1_Y}};
+	(MenuEntry){.name = "点 X", .desc = "调整该坐标值", .dataUint = POINT_1_X},
+	(MenuEntry){.name = " y", .desc = "调整该坐标值", .dataUint = POINT_1_Y}};
 static struct Menu menu_pick_touch_point = (Menu){
 	.id = MENU_PICK_TOUCH_POINT_ID, 
 	.parent = MENU_REMAP_EMU_TYPE_ID,
 	.name = "$i 选择触摸点", 
-	.footer = 	"$U$u切换 $<$>切换 ${$}加快       "
-				"$X返回                          $:关闭", 
+	.footer = 	"$U$u切换 $<$>切换 ${$}加快 "
+				"$X返回 $:关闭", 
 	.onInput = onInput_touchPicker,
 	.onButton = onButton_pickTouchPoint,
 	.onDraw = onDraw_pickTouchPoint,
@@ -242,16 +242,16 @@ static struct Menu menu_pick_touch_point = (Menu){
 	.entries = menu_pick_touch_point_entries};
 
 static struct MenuEntry menu_pick_touch_zone_entries[] = {
-	(MenuEntry){.name = "点1 X", .dataUint = POINT_1_X},
-	(MenuEntry){.name = "        y", .dataUint = POINT_1_Y},
-	(MenuEntry){.name = "点2 X", .dataUint = POINT_2_X},
-	(MenuEntry){.name = "        y", .dataUint = POINT_2_Y}};
+	(MenuEntry){.name = "点1 X", .desc = "调整该坐标值", .dataUint = POINT_1_X},
+	(MenuEntry){.name = " y", .desc = "调整该坐标值", .dataUint = POINT_1_Y},
+	(MenuEntry){.name = "点2 X", .desc = "调整该坐标值", .dataUint = POINT_2_X},
+	(MenuEntry){.name = " y", .desc = "调整该坐标值", .dataUint = POINT_2_Y}};
 static struct Menu menu_pick_touch_zone = (Menu){
 	.id = MENU_PICK_TOUCH_ZONE_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$i 选择触摸区域", 
-	.footer = 	"$U$u切换 $<$>切换 ${$}加快       "
-				"$X返回                          $:关闭", 
+	.footer = 	"$U$u切换 $<$>切换 ${$}加快 "
+				"$X返回 $:关闭", 
 	.onInput = onInput_touchPicker,
 	.onButton = onButton_pickTouchZone,
 	.onDraw = onDraw_pickTouchZone,
@@ -260,17 +260,17 @@ static struct Menu menu_pick_touch_zone = (Menu){
 	.entries = menu_pick_touch_zone_entries};
 
 static struct MenuEntry menu_pick_touch_swipe_entries[] = {
-	(MenuEntry){.name = "起点 X", .dataUint = POINT_1_X},
-	(MenuEntry){.name = "            y", .dataUint = POINT_1_Y},
-	(MenuEntry){.name = "终点 X", .dataUint = POINT_2_X},
-	(MenuEntry){.name = "            y", .dataUint = POINT_2_Y},
-	(MenuEntry){.name = "等待空闲滑动", .dataUint = WAIT_FREE_SWIPE}};
+	(MenuEntry){.name = "起点 X", .desc = "调整该坐标值", .dataUint = POINT_1_X},
+	(MenuEntry){.name = " y", .desc = "调整该坐标值", .dataUint = POINT_1_Y},
+	(MenuEntry){.name = "终点 X", .desc = "调整该坐标值", .dataUint = POINT_2_X},
+	(MenuEntry){.name = " y", .desc = "调整该坐标值", .dataUint = POINT_2_Y},
+	(MenuEntry){.name = "等待空闲滑动", .desc = "等手指离开后再滑动", .dataUint = WAIT_FREE_SWIPE}};
 static struct Menu menu_pick_touch_swipe = (Menu){
 	.id = MENU_PICK_TOUCH_SWIPE_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$j 选择滑动起止点", 
-	.footer = 	"$U$u切换 $<$>切换 ${$}加快       "
-				"$X返回                          $:关闭", 
+	.footer = 	"$U$u切换 $<$>切换 ${$}加快 "
+				"$X返回 $:关闭", 
 	.onInput = onInput_touchPicker,
 	.onButton = onButton_pickTouchZone,
 	.onDraw = onDraw_pickTouchZone,

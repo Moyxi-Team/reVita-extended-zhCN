@@ -20,8 +20,8 @@ static struct Menu menu_turbo = (Menu){
 	.id = MENU_TURBO_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$K 配置 > 连发", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_turbo,
 	.num = SIZE(menu_turbo_entries), 
 	.entries = menu_turbo_entries};

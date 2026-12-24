@@ -100,6 +100,7 @@ typedef void (*onDrawEntryF)(int x, int y, struct MenuEntry* me, bool isSelected
 typedef struct MenuEntry{
 	char* name;
 	char* desc;		//底部说明文字（底部提示需滚动时轮播显示），可为 NULL
+	char* descBuf;	//可写说明缓冲（动态生成说明用，非空时优先于 desc）
 	int32_t type;
 	ICON_ID icn;
 	onDrawEntryF onDraw;

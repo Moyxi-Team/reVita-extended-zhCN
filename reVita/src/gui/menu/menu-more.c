@@ -29,8 +29,8 @@ static struct Menu menu_more = (Menu){
 	.id = MENU_MORE_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$| 配置 > 兼容性", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_more,
 	.num = SIZE(menu_more_entries), 
 	.entries = menu_more_entries};

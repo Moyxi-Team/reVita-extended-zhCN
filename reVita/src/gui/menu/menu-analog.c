@@ -28,8 +28,8 @@ static struct Menu menu_analog = (Menu){
 	.id = MENU_ANALOG_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$u 配置 > 摇杆", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_analog,
 	.num = SIZE(menu_analog_entries), 
 	.entries = menu_analog_entries};

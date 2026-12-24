@@ -53,8 +53,8 @@ static struct Menu menu_controller = (Menu){
 	.id = MENU_CONTROLLER_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$t 配置 > 手柄", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_controller,
 	.onDraw = onDraw_controller,
 	.num = SIZE(menu_controllers_entries), 

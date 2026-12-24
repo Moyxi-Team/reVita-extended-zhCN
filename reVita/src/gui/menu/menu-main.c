@@ -45,7 +45,7 @@ void onButton_main_profile(uint32_t btn){
 }
 
 void onDrawHeader_main(){
-	rendererv_drawStringF(L_0, 3, "     reVita %s", VERSION);
+	rendererv_drawStringF(L_0, 3, " reVita %s", VERSION);
 	gui_drawStringFRight(0, 2, isSecondaryProfileLoaded ? "%s（副）" : "%s", gui_titleName(titleid));
 	if (settings[SETT_REMAP_ENABLED].v.b){
 		rendererv_setColor(theme[COLOR_SUCCESS]);
@@ -74,7 +74,7 @@ static struct Menu menu_main_profile = (Menu){
 	.id = MENU_MAIN_PROFILE_ID, 
 	.parent = MENU_MAIN_ID,
 	.name = "$X 配置",
-	.footer = 	"$C选择 $X返回 $;副配置     $:关闭",
+	.footer = 	"$C选择 $X返回 $;副配置 $:关闭",
 	.onButton = onButton_main_profile,
 	.onDrawHeader = onDrawHeader_main_profile,
 	.num = SIZE(menu_main_profile_entries), 
@@ -88,7 +88,7 @@ static struct Menu menu_main_settings = (Menu){
 	.id = MENU_MAIN_SETTINGS_ID, 
 	.parent = MENU_MAIN_ID,
 	.name = "$| 设置",
-	.footer = 	"$C选择 $X返回                 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_main_submenu,
 	.num = SIZE(menu_main_settings_entries), 
 	.entries = menu_main_settings_entries};
@@ -100,7 +100,7 @@ static struct Menu menu_main_developer = (Menu){
 	.id = MENU_MAIN_DEVELOPER_ID, 
 	.parent = MENU_MAIN_ID,
 	.name = "$b 开发者",
-	.footer = 	"$C选择 $X返回                 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_main_submenu,
 	.num = SIZE(menu_main_developer_entries), 
 	.entries = menu_main_developer_entries};
@@ -114,7 +114,7 @@ static struct MenuEntry menu_main_entries[] = {
 static struct Menu menu_main = (Menu){
 	.id = MENU_MAIN_ID, 
 	.name = "$P 主菜单",
-	.footer = 	"$C选择 $;开关             $X$:关闭",
+	.footer = 	"$C选择 $;开关 $X$:关闭",
 	.onButton = onButton_main,
 	.onDrawHeader = onDrawHeader_main,
 	.num = SIZE(menu_main_entries), 

@@ -53,8 +53,8 @@ static struct Menu menu_hotkeys = (Menu){
 	.id = MENU_HOTKEYS_ID, 
 	.parent = MENU_MAIN_SETTINGS_ID,
 	.name = "$c 设置 > 热键", 
-	.footer = 	"$C选择 $T清除 $S重置 $;全部重置   "
-				"$X返回                          $:关闭",
+	.footer = 	"$C选择 $T清除 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_hotkeys,
 	.num = SIZE(menu_hotkeys_entries), 
 	.entries = menu_hotkeys_entries};

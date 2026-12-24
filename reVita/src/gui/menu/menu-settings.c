@@ -62,8 +62,8 @@ static struct Menu menu_settings = (Menu){
 	.id = MENU_SETT_ID, 
 	.parent = MENU_MAIN_SETTINGS_ID,
 	.name = "$| 设置 > 全局", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_settings,
 	.num = SIZE(menu_settings_entries), 
 	.entries = menu_settings_entries};
@@ -84,8 +84,8 @@ static struct Menu menu_popup = (Menu){
 	.id = MENU_POPUP_ID, 
 	.parent = MENU_MAIN_SETTINGS_ID,
 	.name = "$I 设置 > 弹窗", 
-	.footer = 	"$<$>${$}切换 $S重置 $;全部重置     "
-				"$X返回                          $:关闭",
+	.footer = 	"$<$>${$}切换 $S重置 $;全部重置 "
+				"$X返回 $:关闭",
 	.onButton = onButton_popup,
 	.num = SIZE(menu_popup_entries), 
 	.entries = menu_popup_entries};

@@ -26,29 +26,29 @@ void onButton_pickAnalog(uint32_t btn){
 }
 
 static struct MenuEntry menu_pick_analog_left_entries[] = {
-	(MenuEntry){.name = "左移",	.icn = ICON_LS_LEFT, 	.dataUint = REMAP_ANALOG_LEFT},
-	(MenuEntry){.name = "右移",	.icn = ICON_LS_RIGHT,	.dataUint = REMAP_ANALOG_RIGHT},
-	(MenuEntry){.name = "上移", 		.icn = ICON_LS_UP,	 	.dataUint = REMAP_ANALOG_UP},
-	(MenuEntry){.name = "下移", 	.icn = ICON_LS_DOWN,	.dataUint = REMAP_ANALOG_DOWN}};
+	(MenuEntry){.name = "左移", .desc = "选中该摇杆方向",	.icn = ICON_LS_LEFT, 	.dataUint = REMAP_ANALOG_LEFT},
+	(MenuEntry){.name = "右移", .desc = "选中该摇杆方向",	.icn = ICON_LS_RIGHT,	.dataUint = REMAP_ANALOG_RIGHT},
+	(MenuEntry){.name = "上移", .desc = "选中该摇杆方向", 		.icn = ICON_LS_UP,	 	.dataUint = REMAP_ANALOG_UP},
+	(MenuEntry){.name = "下移", .desc = "选中该摇杆方向", 	.icn = ICON_LS_DOWN,	.dataUint = REMAP_ANALOG_DOWN}};
 static struct Menu menu_pick_analog_left = (Menu){
 	.id = MENU_PICK_ANALOG_LEFT_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$L 选择摇杆方向", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_pickAnalog,
 	.num = SIZE(menu_pick_analog_left_entries), 
 	.entries = menu_pick_analog_left_entries};
 	
 static struct MenuEntry menu_pick_analog_right_entries[] = {
-	(MenuEntry){.name = "左移", 	.icn = ICON_RS_LEFT, 	.dataUint = REMAP_ANALOG_LEFT},
-	(MenuEntry){.name = "右移",	.icn = ICON_RS_RIGHT, 	.dataUint = REMAP_ANALOG_RIGHT},
-	(MenuEntry){.name = "上移", 		.icn = ICON_RS_UP, 		.dataUint = REMAP_ANALOG_UP},
-	(MenuEntry){.name = "下移", 	.icn = ICON_RS_DOWN, 	.dataUint = REMAP_ANALOG_DOWN}};
+	(MenuEntry){.name = "左移", .desc = "选中该摇杆方向", 	.icn = ICON_RS_LEFT, 	.dataUint = REMAP_ANALOG_LEFT},
+	(MenuEntry){.name = "右移", .desc = "选中该摇杆方向",	.icn = ICON_RS_RIGHT, 	.dataUint = REMAP_ANALOG_RIGHT},
+	(MenuEntry){.name = "上移", .desc = "选中该摇杆方向", 		.icn = ICON_RS_UP, 		.dataUint = REMAP_ANALOG_UP},
+	(MenuEntry){.name = "下移", .desc = "选中该摇杆方向", 	.icn = ICON_RS_DOWN, 	.dataUint = REMAP_ANALOG_DOWN}};
 static struct Menu menu_pick_analog_right = (Menu){
 	.id = MENU_PICK_ANALOG_RIGHT_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$l 选择摇杆方向", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_pickAnalog,
 	.num = SIZE(menu_pick_analog_right_entries), 
 	.entries = menu_pick_analog_right_entries};

@@ -30,7 +30,7 @@ void onDraw_debugButtons(uint menuY){
     int x = L_1;
 	uint buttons = ctrl.buttons;
 	renderer_setColor(theme[COLOR_HEADER]);
-	rendererv_drawStringF(L_1, y += CHA_H, "             端口: [%i]", port);
+	rendererv_drawStringF(L_1, y += CHA_H, " 端口: [%i]", port);
 	if (ret < 1){
 		renderer_setColor(theme[COLOR_DANGER]);
 		rendererv_drawString(L_1, y += CHA_H, "读取输入出错");
@@ -74,7 +74,7 @@ static struct Menu menu_debug_buttons = (Menu){
 	.id = MENU_DEBUG_BUTTONS_ID, 
 	.parent = MENU_MAIN_DEVELOPER_ID,
 	.name = "$b 开发者 > 按键信息", 
-	.footer = "$S+$<$> 切换端口          $S+$v 返回",
+	.footer = "$S+$<$> 切换端口 $S+$v 返回",
 	.noIndent = true,
 	.onDraw = onDraw_debugButtons,
 	.onInput = onInput_debugButtons,

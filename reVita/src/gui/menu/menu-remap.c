@@ -181,9 +181,9 @@ static void generateRemapTriggerName(char* str, struct RemapRule* rule){
 }
 
 void generateRemapRuleName(char* str, struct RemapRule* rule){
-	strclone(str, "");
-    strcat(str, rule->propagate ? "P " : "  ");
-    strcat(str, (rule->release && rule->trigger.type != REMAP_TYPE_GYROSCOPE) ? "R " : "  ");
+	str[0] = '\0';
+    strcat(str, rule->propagate ? "P " : " ");
+    strcat(str, (rule->release && rule->trigger.type != REMAP_TYPE_GYROSCOPE) ? "R " : " ");
 	generateRemapTriggerName(str, rule);
 	strcat(str, "->");
 	generateRemapActionName(str, &rule->emu);
@@ -248,21 +248,21 @@ static ICON_ID iconPickerStep(ICON_ID icon, int delta){
 }
 
 static struct MenuEntry menu_remap_trigger_type_press_entries[] = {
-	(MenuEntry){.name = "按键", 				.icn = ICON_BTN_CROSS, 		.dataUint = REMAP_TYPE_BUTTON},
-	(MenuEntry){.name = "左摇杆", 	.icn = ICON_LS_UP, 			.dataUint = REMAP_TYPE_LEFT_ANALOG},
-	(MenuEntry){.name = "右摇杆", 	.icn = ICON_RS_UP, 			.dataUint = REMAP_TYPE_RIGHT_ANALOG},
-	(MenuEntry){.name = "触摸 - 正面", 	.icn = ICON_FT, 			.dataUint = REMAP_TYPE_FRONT_TOUCH_ZONE},
-	(MenuEntry){.name = "触摸 - 背面", 	.icn = ICON_BT, 			.dataUint = REMAP_TYPE_BACK_TOUCH_ZONE},
-	(MenuEntry){.name = "陀螺仪", 				.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_TYPE_GYROSCOPE},
-	(MenuEntry){.name = "此后设额外触发", .dataUint = REMAP_TRIGGER_EXTRA_AFTER_THIS, .onDraw = onDrawEntry_triggerExtraAfterThis, .icn = ICON_NULL}
+	(MenuEntry){.name = "按键", .desc = "触发：按下该键时", 				.icn = ICON_BTN_CROSS, 		.dataUint = REMAP_TYPE_BUTTON},
+	(MenuEntry){.name = "左摇杆", .desc = "触发：左摇杆推到底时", 	.icn = ICON_LS_UP, 			.dataUint = REMAP_TYPE_LEFT_ANALOG},
+	(MenuEntry){.name = "右摇杆", .desc = "触发：右摇杆推到底时", 	.icn = ICON_RS_UP, 			.dataUint = REMAP_TYPE_RIGHT_ANALOG},
+	(MenuEntry){.name = "触摸 - 正面", .desc = "触发：按下前触摸板时", 	.icn = ICON_FT, 			.dataUint = REMAP_TYPE_FRONT_TOUCH_ZONE},
+	(MenuEntry){.name = "触摸 - 背面", .desc = "触发：按下后触摸板时", 	.icn = ICON_BT, 			.dataUint = REMAP_TYPE_BACK_TOUCH_ZONE},
+	(MenuEntry){.name = "陀螺仪", .desc = "触发：做出陀螺仪动作时", 				.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_TYPE_GYROSCOPE},
+	(MenuEntry){.name = "此后设额外触发", .desc = "再追加一个同时生效的触发", .dataUint = REMAP_TRIGGER_EXTRA_AFTER_THIS, .onDraw = onDrawEntry_triggerExtraAfterThis, .icn = ICON_NULL}
 };
 static struct MenuEntry menu_remap_trigger_type_release_entries[] = {
-	(MenuEntry){.name = "松开按键", 		.icn = ICON_BTN_CROSS, 		.dataUint = REMAP_TYPE_BUTTON},
-	(MenuEntry){.name = "松开左摇杆", .icn = ICON_LS_UP, 			.dataUint = REMAP_TYPE_LEFT_ANALOG},
-	(MenuEntry){.name = "松开右摇杆", .icn = ICON_RS_UP, 			.dataUint = REMAP_TYPE_RIGHT_ANALOG},
-	(MenuEntry){.name = "松开触摸 - 正面", .icn = ICON_FT, 			.dataUint = REMAP_TYPE_FRONT_TOUCH_ZONE},
-	(MenuEntry){.name = "松开触摸 - 背面", .icn = ICON_BT, 			.dataUint = REMAP_TYPE_BACK_TOUCH_ZONE},
-	(MenuEntry){.name = "此后设额外触发", .dataUint = REMAP_TRIGGER_EXTRA_AFTER_THIS, .onDraw = onDrawEntry_triggerExtraAfterThis, .icn = ICON_NULL}
+	(MenuEntry){.name = "松开按键", .desc = "触发：松开该键时", 		.icn = ICON_BTN_CROSS, 		.dataUint = REMAP_TYPE_BUTTON},
+	(MenuEntry){.name = "松开左摇杆", .desc = "触发：左摇杆回中时", .icn = ICON_LS_UP, 			.dataUint = REMAP_TYPE_LEFT_ANALOG},
+	(MenuEntry){.name = "松开右摇杆", .desc = "触发：右摇杆回中时", .icn = ICON_RS_UP, 			.dataUint = REMAP_TYPE_RIGHT_ANALOG},
+	(MenuEntry){.name = "松开触摸 - 正面", .desc = "触发：松开前触摸板时", .icn = ICON_FT, 			.dataUint = REMAP_TYPE_FRONT_TOUCH_ZONE},
+	(MenuEntry){.name = "松开触摸 - 背面", .desc = "触发：松开后触摸板时", .icn = ICON_BT, 			.dataUint = REMAP_TYPE_BACK_TOUCH_ZONE},
+	(MenuEntry){.name = "此后设额外触发", .desc = "再追加一个同时生效的触发", .dataUint = REMAP_TRIGGER_EXTRA_AFTER_THIS, .onDraw = onDrawEntry_triggerExtraAfterThis, .icn = ICON_NULL}
 };
 
 static struct Menu menu_remap_trigger_type;
@@ -751,14 +751,14 @@ void onDraw_remap(uint menuY){
 
 #define MENU_REMAP_NUM 1
 static struct MenuEntry menu_remap_entries_def[MENU_REMAP_NUM] = {
-	(MenuEntry){.name = "<新建映射规则>", .dataUint = NEW_RULE_IDX}};
+	(MenuEntry){.name = "<新建映射规则>", .desc = "$C 新建一条映射规则", .dataUint = NEW_RULE_IDX}};
 static struct MenuEntry menu_remap_entries[REMAP_NUM + MENU_REMAP_NUM];
 static struct Menu menu_remap = (Menu){
 	.id = MENU_REMAP_ID, 
 	.parent = MENU_MAIN_PROFILE_ID,
 	.name = "$X 配置 > 映射规则", 
 	.footer = 	"$C选择 $S禁用 $T传导 $;移除"
-				"${粘滞 $}连发         $X返回 $:关闭",
+				"${粘滞 $}连发 $X返回 $:关闭",
 	.onButton = onButton_remap,
 	.onDraw = onDraw_remap,
 	.onBuild = onBuild_remap,
@@ -769,183 +769,183 @@ static struct Menu menu_remap_trigger_type = (Menu){
 	.id = MENU_REMAP_TRIGGER_TYPE_ID, 
 	.parent = MENU_REMAP_ID,
 	.name = "选择触发", 
-	.footer = 	"$C选择 $T额外 $S 模式 $X返回 $:关闭",
+	.footer = 	"$C选择 $T额外 $S模式 $X返回 $:关闭",
 	.onButton = onButton_remapTriggerType,
 	.num = SIZE(menu_remap_trigger_type_press_entries),
 	.entries = menu_remap_trigger_type_press_entries};
 
 static struct MenuEntry menu_remap_trigger_front_touch_entries[] = {
-	(MenuEntry){.name = "整个触摸板",.icn = ICON_FULL, 	.dataUint = REMAP_TOUCH_ZONE_FULL},
-	(MenuEntry){.name = "中央区域", 		.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
-	(MenuEntry){.name = "左区域", 		.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
-	(MenuEntry){.name = "右区域", 		.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
-	(MenuEntry){.name = "左上区域", 	.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
-	(MenuEntry){.name = "右上区域", 	.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
-	(MenuEntry){.name = "左下区域", .icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
-	(MenuEntry){.name = "右下区域",.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
-	(MenuEntry){.name = "自定义区域", 		.icn = ICON_FT, 	.dataUint = REMAP_TOUCH_CUSTOM}};
+	(MenuEntry){.name = "整个触摸板", .desc = "触发区域：整块触摸板",.icn = ICON_FULL, 	.dataUint = REMAP_TOUCH_ZONE_FULL},
+	(MenuEntry){.name = "中央区域", .desc = "触发区域：中央", 		.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
+	(MenuEntry){.name = "左区域", .desc = "触发区域：左侧", 		.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
+	(MenuEntry){.name = "右区域", .desc = "触发区域：右侧", 		.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
+	(MenuEntry){.name = "左上区域", .desc = "触发区域：左上", 	.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
+	(MenuEntry){.name = "右上区域", .desc = "触发区域：右上", 	.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
+	(MenuEntry){.name = "左下区域", .desc = "触发区域：左下", .icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
+	(MenuEntry){.name = "右下区域", .desc = "触发区域：右下",.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
+	(MenuEntry){.name = "自定义区域", .desc = "触发区域：自定义位置", 		.icn = ICON_FT, 	.dataUint = REMAP_TOUCH_CUSTOM}};
 static struct Menu menu_remap_trigger_front_touch = (Menu){
 	.id = MENU_REMAP_TRIGGER_TOUCH_FRONT_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$F 选择触摸点", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapTriggerTouch,
 	.num = SIZE(menu_remap_trigger_front_touch_entries),
 	.entries = menu_remap_trigger_front_touch_entries};
 
 static struct MenuEntry menu_remap_trigger_back_touch_entries[] = {
-	(MenuEntry){.name = "整个触摸板",	.icn = ICON_FULL, 	.dataUint = REMAP_TOUCH_ZONE_FULL},
-	(MenuEntry){.name = "中央区域", 		.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
-	(MenuEntry){.name = "左区域", 		.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
-	(MenuEntry){.name = "右区域", 		.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
-	(MenuEntry){.name = "左上区域", 	.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
-	(MenuEntry){.name = "右上区域", 	.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
-	(MenuEntry){.name = "左下区域", .icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
-	(MenuEntry){.name = "右下区域",.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
-	(MenuEntry){.name = "自定义区域", 		.icn = ICON_BT, 	.dataUint = REMAP_TOUCH_CUSTOM}};
+	(MenuEntry){.name = "整个触摸板", .desc = "触发区域：整块触摸板",	.icn = ICON_FULL, 	.dataUint = REMAP_TOUCH_ZONE_FULL},
+	(MenuEntry){.name = "中央区域", .desc = "触发区域：中央", 		.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
+	(MenuEntry){.name = "左区域", .desc = "触发区域：左侧", 		.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
+	(MenuEntry){.name = "右区域", .desc = "触发区域：右侧", 		.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
+	(MenuEntry){.name = "左上区域", .desc = "触发区域：左上", 	.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
+	(MenuEntry){.name = "右上区域", .desc = "触发区域：右上", 	.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
+	(MenuEntry){.name = "左下区域", .desc = "触发区域：左下", .icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
+	(MenuEntry){.name = "右下区域", .desc = "触发区域：右下",.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
+	(MenuEntry){.name = "自定义区域", .desc = "用坐标自定义触摸区域", 		.icn = ICON_BT, 	.dataUint = REMAP_TOUCH_CUSTOM}};
 static struct Menu menu_remap_trigger_back_touch = (Menu){
 	.id = MENU_REMAP_TRIGGER_TOUCH_BACK_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$B 选择触摸点", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapTriggerTouch,
 	.num = SIZE(menu_remap_trigger_back_touch_entries),
 	.entries = menu_remap_trigger_back_touch_entries};
 
 static struct MenuEntry menu_remap_trigger_gyro_entries[] = {
 	(MenuEntry){.name = "$Z 帧率/镜头模式:", 			.type = HEADER_TYPE},
-	(MenuEntry){.name = "左移", 	.icn = ICON_GY_LEFT, 		.dataUint = REMAP_GYRO_LEFT},
-	(MenuEntry){.name = "右移", 	.icn = ICON_GY_RIGHT, 		.dataUint = REMAP_GYRO_RIGHT},
-	(MenuEntry){.name = "上移", 		.icn = ICON_GY_UP, 			.dataUint = REMAP_GYRO_UP},
-	(MenuEntry){.name = "下移", 	.icn = ICON_GY_DOWN, 		.dataUint = REMAP_GYRO_DOWN},
-	(MenuEntry){.name = "左倾", 	.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_GYRO_ROLL_LEFT},
-	(MenuEntry){.name = "右倾", 	.icn = ICON_GY_ROLLRIGHT, 	.dataUint = REMAP_GYRO_ROLL_RIGHT},
+	(MenuEntry){.name = "左移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_LEFT, 		.dataUint = REMAP_GYRO_LEFT},
+	(MenuEntry){.name = "右移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_RIGHT, 		.dataUint = REMAP_GYRO_RIGHT},
+	(MenuEntry){.name = "上移", .desc = "陀螺仪方向：该动作", 		.icn = ICON_GY_UP, 			.dataUint = REMAP_GYRO_UP},
+	(MenuEntry){.name = "下移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_DOWN, 		.dataUint = REMAP_GYRO_DOWN},
+	(MenuEntry){.name = "左倾", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_GYRO_ROLL_LEFT},
+	(MenuEntry){.name = "右倾", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_ROLLRIGHT, 	.dataUint = REMAP_GYRO_ROLL_RIGHT},
 	(MenuEntry){.name = "$Y 飞行/竞速模式:", 			.type = HEADER_TYPE},
-	(MenuEntry){.name = "左移", 	.icn = ICON_GY_LEFT, 		.dataUint = REMAP_GYRO_SIM_LEFT},
-	(MenuEntry){.name = "右移", 	.icn = ICON_GY_RIGHT, 		.dataUint = REMAP_GYRO_SIM_RIGHT},
-	(MenuEntry){.name = "上移", 		.icn = ICON_GY_UP, 			.dataUint = REMAP_GYRO_SIM_UP},
-	(MenuEntry){.name = "下移", 	.icn = ICON_GY_DOWN, 		.dataUint = REMAP_GYRO_SIM_DOWN},
-	(MenuEntry){.name = "左倾", 	.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_GYRO_SIM_ROLL_LEFT},
-	(MenuEntry){.name = "右倾", 	.icn = ICON_GY_ROLLRIGHT, 	.dataUint = REMAP_GYRO_SIM_ROLL_RIGHT}};
+	(MenuEntry){.name = "左移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_LEFT, 		.dataUint = REMAP_GYRO_SIM_LEFT},
+	(MenuEntry){.name = "右移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_RIGHT, 		.dataUint = REMAP_GYRO_SIM_RIGHT},
+	(MenuEntry){.name = "上移", .desc = "陀螺仪方向：该动作", 		.icn = ICON_GY_UP, 			.dataUint = REMAP_GYRO_SIM_UP},
+	(MenuEntry){.name = "下移", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_DOWN, 		.dataUint = REMAP_GYRO_SIM_DOWN},
+	(MenuEntry){.name = "左倾", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_ROLLLEFT, 	.dataUint = REMAP_GYRO_SIM_ROLL_LEFT},
+	(MenuEntry){.name = "右倾", .desc = "陀螺仪方向：该动作", 	.icn = ICON_GY_ROLLRIGHT, 	.dataUint = REMAP_GYRO_SIM_ROLL_RIGHT}};
 static struct Menu menu_remap_trigger_gyro = (Menu){
 	.id = MENU_REMAP_TRIGGER_GYRO_ID, 
 	.parent = MENU_REMAP_TRIGGER_TYPE_ID,
 	.name = "$E 选择陀螺仪动作", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapTriggerGyro,
 	.num = SIZE(menu_remap_trigger_gyro_entries),
 	.entries = menu_remap_trigger_gyro_entries};
 
 static struct MenuEntry menu_remap_emu_type_entries[] = {
-	(MenuEntry){.name = "按键", 						.icn = ICON_BTN_CROSS, 	.dataUint = REMAP_TYPE_BUTTON},
-	(MenuEntry){.name = "左摇杆", 			.icn = ICON_LS_UP, 		.dataUint = REMAP_TYPE_LEFT_ANALOG},
-	(MenuEntry){.name = "左摇杆 [数字]", 	.icn = ICON_LS_UP,		.dataUint = REMAP_TYPE_LEFT_ANALOG_DIGITAL},
-	(MenuEntry){.name = "右摇杆", 			.icn = ICON_RS_UP,		.dataUint = REMAP_TYPE_RIGHT_ANALOG},
-	(MenuEntry){.name = "右摇杆 [数字]", .icn = ICON_RS_UP,		.dataUint = REMAP_TYPE_RIGHT_ANALOG_DIGITAL},
-	(MenuEntry){.name = "正面触摸", 					.icn = ICON_FT,			.dataUint = REMAP_TYPE_FRONT_TOUCH_POINT},
-	(MenuEntry){.name = "背面触摸", 					.icn = ICON_BT, 		.dataUint = REMAP_TYPE_BACK_TOUCH_POINT},
-	(MenuEntry){.name = "系统操作", 				.icn = ICON_DANGER,		.dataUint = REMAP_TYPE_SYSACTIONS},
-	(MenuEntry){.name = "图标", 					.icn = ICON_NEUTRAL, 	.dataUint = REMAP_TYPE_ICON_ACTIONS},
-	(MenuEntry){.name = "reVita 设置", 				.icn = ICON_CONFIG,		.dataUint = REMAP_TYPE_REMAPSV_ACTIONS},
-	(MenuEntry){.name = "已禁用", 					.icn = ICON_DISABLED, 	.dataUint = REMAP_TYPE_DISABLED}};
+	(MenuEntry){.name = "按键", .desc = "模拟成按键输入", 						.icn = ICON_BTN_CROSS, 	.dataUint = REMAP_TYPE_BUTTON},
+	(MenuEntry){.name = "左摇杆", .desc = "模拟成左摇杆输入", 			.icn = ICON_LS_UP, 		.dataUint = REMAP_TYPE_LEFT_ANALOG},
+	(MenuEntry){.name = "左摇杆 [数字]", .desc = "模拟成数字左摇杆", 	.icn = ICON_LS_UP,		.dataUint = REMAP_TYPE_LEFT_ANALOG_DIGITAL},
+	(MenuEntry){.name = "右摇杆", .desc = "模拟成右摇杆输入", 			.icn = ICON_RS_UP,		.dataUint = REMAP_TYPE_RIGHT_ANALOG},
+	(MenuEntry){.name = "右摇杆 [数字]", .desc = "模拟成数字右摇杆", .icn = ICON_RS_UP,		.dataUint = REMAP_TYPE_RIGHT_ANALOG_DIGITAL},
+	(MenuEntry){.name = "正面触摸", .desc = "模拟成正面触摸", 					.icn = ICON_FT,			.dataUint = REMAP_TYPE_FRONT_TOUCH_POINT},
+	(MenuEntry){.name = "背面触摸", .desc = "模拟成背面触摸", 					.icn = ICON_BT, 		.dataUint = REMAP_TYPE_BACK_TOUCH_POINT},
+	(MenuEntry){.name = "系统操作", .desc = "触发时执行系统操作", 				.icn = ICON_DANGER,		.dataUint = REMAP_TYPE_SYSACTIONS},
+	(MenuEntry){.name = "图标", .desc = "触发时显示图标", 					.icn = ICON_NEUTRAL, 	.dataUint = REMAP_TYPE_ICON_ACTIONS},
+	(MenuEntry){.name = "reVita 设置", .desc = "切换本插件的设置", 				.icn = ICON_CONFIG,		.dataUint = REMAP_TYPE_REMAPSV_ACTIONS},
+	(MenuEntry){.name = "已禁用", .desc = "该映射已关闭", 					.icn = ICON_DISABLED, 	.dataUint = REMAP_TYPE_DISABLED}};
 static struct Menu menu_remap_emu_type = (Menu){
 	.id = MENU_REMAP_EMU_TYPE_ID, 
 	.parent = MENU_REMAP_ID,
 	.name = "选择模拟", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuType,
 	.num = SIZE(menu_remap_emu_type_entries), 
 	.entries = menu_remap_emu_type_entries};
 
 static struct MenuEntry menu_remap_emu_touch_front_entries[] = {
-	(MenuEntry){.name = "中央触摸", 			.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
-	(MenuEntry){.name = "左侧触摸", 				.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
-	(MenuEntry){.name = "右侧触摸", 				.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
-	(MenuEntry){.name = "左上触摸", 			.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
-	(MenuEntry){.name = "右上触摸", 			.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
-	(MenuEntry){.name = "左下触摸", 		.icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
-	(MenuEntry){.name = "右下触摸", 		.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
-	(MenuEntry){.name = "自定义触摸", 			.icn = ICON_TOUCH, 	.dataUint = REMAP_TOUCH_CUSTOM},
-	(MenuEntry){.name = "滑动", 					.icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE},
-	(MenuEntry){.name = "$U 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_L},
-	(MenuEntry){.name = "$u 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_R},
-	(MenuEntry){.name = "$x 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_DPAD}};
+	(MenuEntry){.name = "中央触摸", .desc = "模拟中央位置触摸", 			.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
+	(MenuEntry){.name = "左侧触摸", .desc = "模拟左侧触摸", 				.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
+	(MenuEntry){.name = "右侧触摸", .desc = "模拟右侧触摸", 				.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
+	(MenuEntry){.name = "左上触摸", .desc = "模拟左上触摸", 			.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
+	(MenuEntry){.name = "右上触摸", .desc = "模拟右上触摸", 			.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
+	(MenuEntry){.name = "左下触摸", .desc = "模拟左下触摸", 		.icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
+	(MenuEntry){.name = "右下触摸", .desc = "模拟右下触摸", 		.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
+	(MenuEntry){.name = "自定义触摸", .desc = "模拟自定义位置触摸", 			.icn = ICON_TOUCH, 	.dataUint = REMAP_TOUCH_CUSTOM},
+	(MenuEntry){.name = "滑动", .desc = "模拟一次滑动", 					.icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE},
+	(MenuEntry){.name = "$U 控制的滑动", .desc = "由该按键控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_L},
+	(MenuEntry){.name = "$u 控制的滑动", .desc = "由该摇杆控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_R},
+	(MenuEntry){.name = "$x 控制的滑动", .desc = "由该按键控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_DPAD}};
 static struct Menu menu_remap_emu_touch_front = (Menu){
 	.id = MENU_REMAP_EMU_TOUCH_FRONT_ID, 
 	.parent = MENU_REMAP_EMU_TYPE_ID,
 	.name = "$F 选择触摸点", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuTouch,
 	.num = SIZE(menu_remap_emu_touch_front_entries),
 	.entries = menu_remap_emu_touch_front_entries};
 
 static struct MenuEntry menu_remap_emu_touch_back_entries[] = {
-	(MenuEntry){.name = "中央触摸", 			.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
-	(MenuEntry){.name = "左侧触摸", 				.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
-	(MenuEntry){.name = "右侧触摸", 				.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
-	(MenuEntry){.name = "左上触摸", 			.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
-	(MenuEntry){.name = "右上触摸", 			.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
-	(MenuEntry){.name = "左下触摸", 		.icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
-	(MenuEntry){.name = "右下触摸", 		.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
-	(MenuEntry){.name = "自定义触摸", 			.icn = ICON_TOUCH, 	.dataUint = REMAP_TOUCH_CUSTOM},
-	(MenuEntry){.name = "滑动", 					.icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE},
-	(MenuEntry){.name = "$U 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_L},
-	(MenuEntry){.name = "$u 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_R},
-	(MenuEntry){.name = "$x 控制的滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_DPAD}};
+	(MenuEntry){.name = "中央触摸", .desc = "模拟中央位置触摸", 			.icn = ICON_CENTER, .dataUint = REMAP_TOUCH_ZONE_CENTER},
+	(MenuEntry){.name = "左侧触摸", .desc = "模拟左侧触摸", 				.icn = ICON_L, 		.dataUint = REMAP_TOUCH_ZONE_L},
+	(MenuEntry){.name = "右侧触摸", .desc = "模拟右侧触摸", 				.icn = ICON_R, 		.dataUint = REMAP_TOUCH_ZONE_R},
+	(MenuEntry){.name = "左上触摸", .desc = "模拟左上触摸", 			.icn = ICON_TL, 	.dataUint = REMAP_TOUCH_ZONE_TL},
+	(MenuEntry){.name = "右上触摸", .desc = "模拟右上触摸", 			.icn = ICON_TR, 	.dataUint = REMAP_TOUCH_ZONE_TR},
+	(MenuEntry){.name = "左下触摸", .desc = "模拟左下触摸", 		.icn = ICON_BL, 	.dataUint = REMAP_TOUCH_ZONE_BL},
+	(MenuEntry){.name = "右下触摸", .desc = "模拟右下触摸", 		.icn = ICON_BR, 	.dataUint = REMAP_TOUCH_ZONE_BR},
+	(MenuEntry){.name = "自定义触摸", .desc = "模拟自定义位置触摸", 			.icn = ICON_TOUCH, 	.dataUint = REMAP_TOUCH_CUSTOM},
+	(MenuEntry){.name = "滑动", .desc = "模拟一次滑动", 					.icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE},
+	(MenuEntry){.name = "$U 控制的滑动", .desc = "由该按键控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_L},
+	(MenuEntry){.name = "$u 控制的滑动", .desc = "由该摇杆控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_R},
+	(MenuEntry){.name = "$x 控制的滑动", .desc = "由该按键控制滑动", .icn = ICON_SWIPE, 	.dataUint = REMAP_TOUCH_SWIPE_SMART_DPAD}};
 static struct Menu menu_remap_emu_touch_back = (Menu){
 	.id = MENU_REMAP_EMU_TOUCH_BACK_ID, 
 	.parent = MENU_REMAP_EMU_TYPE_ID,
 	.name = "$B 选择触摸点", 
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuTouch,
 	.num = SIZE(menu_remap_emu_touch_back_entries),
 	.entries = menu_remap_emu_touch_back_entries};
 
 static struct MenuEntry menu_remap_emu_sysactions_entries[] = {
-	(MenuEntry){.name = "软重启", 					.dataUint = REMAP_SYS_RESET_SOFT},
-	(MenuEntry){.name = "重启", 						.dataUint = REMAP_SYS_RESET_COLD},
-	(MenuEntry){.name = "关机", 					.dataUint = REMAP_SYS_STANDBY},
-	(MenuEntry){.name = "待机", 						.dataUint = REMAP_SYS_SUSPEND},
-	(MenuEntry){.name = "关闭屏幕",					.dataUint = REMAP_SYS_DISPLAY_OFF},
-	(MenuEntry){.name = "结束应用", 					.dataUint = REMAP_SYS_KILL},
-	(MenuEntry){.name = "亮度 +", 				.dataUint = REMAP_SYS_BRIGHTNESS_INC},
-	(MenuEntry){.name = "亮度 -", 				.dataUint = REMAP_SYS_BRIGHTNESS_DEC},
-	(MenuEntry){.name = "切换副配置", 	.dataUint = REMAP_SYS_TOGGLE_SECONDARY},
-	(MenuEntry){.name = "存档备份", 				.dataUint = REMAP_SYS_SAVE_BACKUP},
-	(MenuEntry){.name = "存档还原", 			.dataUint = REMAP_SYS_SAVE_RESTORE},
-	(MenuEntry){.name = "存档删除备份", 		.dataUint = REMAP_SYS_SAVE_DELETE},
-	(MenuEntry){.name = "校准体感", 			.dataUint = REMAP_SYS_CALIBRATE_MOTION}};
+	(MenuEntry){.name = "软重启", .desc = "触发时执行该系统操作", 					.dataUint = REMAP_SYS_RESET_SOFT},
+	(MenuEntry){.name = "重启", .desc = "触发时执行该系统操作", 						.dataUint = REMAP_SYS_RESET_COLD},
+	(MenuEntry){.name = "关机", .desc = "触发时执行该系统操作", 					.dataUint = REMAP_SYS_STANDBY},
+	(MenuEntry){.name = "待机", .desc = "触发时执行该系统操作", 						.dataUint = REMAP_SYS_SUSPEND},
+	(MenuEntry){.name = "关闭屏幕", .desc = "触发时执行该系统操作",					.dataUint = REMAP_SYS_DISPLAY_OFF},
+	(MenuEntry){.name = "结束应用", .desc = "触发时执行该系统操作", 					.dataUint = REMAP_SYS_KILL},
+	(MenuEntry){.name = "亮度 +", .desc = "触发时执行该系统操作", 				.dataUint = REMAP_SYS_BRIGHTNESS_INC},
+	(MenuEntry){.name = "亮度 -", .desc = "触发时执行该系统操作", 				.dataUint = REMAP_SYS_BRIGHTNESS_DEC},
+	(MenuEntry){.name = "切换副配置", .desc = "切换到另一套配置", 	.dataUint = REMAP_SYS_TOGGLE_SECONDARY},
+	(MenuEntry){.name = "存档备份", .desc = "触发时执行该系统操作", 				.dataUint = REMAP_SYS_SAVE_BACKUP},
+	(MenuEntry){.name = "存档还原", .desc = "触发时执行该系统操作", 			.dataUint = REMAP_SYS_SAVE_RESTORE},
+	(MenuEntry){.name = "存档删除备份", .desc = "触发时执行该系统操作", 		.dataUint = REMAP_SYS_SAVE_DELETE},
+	(MenuEntry){.name = "校准体感", .desc = "触发时执行该系统操作", 			.dataUint = REMAP_SYS_CALIBRATE_MOTION}};
 static struct Menu menu_remap_emu_sysactions = (Menu){
 	.id = MENU_REMAP_EMU_SYSACTIONS_ID, 
 	.name = "$! 系统操作",
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuActions,
 	.num = SIZE(menu_remap_emu_sysactions_entries),
 	.entries = menu_remap_emu_sysactions_entries};
 
 static struct MenuEntry menu_remap_emu_icon_actions_entries[] = {
-	(MenuEntry){.name = "绘制图标", 		.icn = ICON_ADD, 		.dataUint = REMAP_ICON_DRAW},
-	(MenuEntry){.name = "移除图标", 		.icn = ICON_REMOVE, 	.dataUint = REMAP_ICON_REMOVE},
-	(MenuEntry){.name = "移除全部图标", 	.icn = ICON_DISABLED, 	.dataUint = REMAP_ICON_REMOVE_ALL}};
+	(MenuEntry){.name = "绘制图标", .desc = "在屏幕上绘制图标", 		.icn = ICON_ADD, 		.dataUint = REMAP_ICON_DRAW},
+	(MenuEntry){.name = "移除图标", .desc = "移除该图标", 		.icn = ICON_REMOVE, 	.dataUint = REMAP_ICON_REMOVE},
+	(MenuEntry){.name = "移除全部图标", .desc = "移除所有图标", 	.icn = ICON_DISABLED, 	.dataUint = REMAP_ICON_REMOVE_ALL}};
 static struct Menu menu_remap_emu_icon_actions = (Menu){
 	.id = MENU_REMAP_EMU_ICON_ACTIONS_ID,
 	.parent = MENU_REMAP_EMU_TYPE_ID,
 	.name = "图标操作",
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuIconActions,
 	.num = SIZE(menu_remap_emu_icon_actions_entries),
 	.entries = menu_remap_emu_icon_actions_entries};
 
 static struct MenuEntry menu_remap_emu_icon_draw_entries[] = {
-	(MenuEntry){.name = "图标", 		.dataUint = ICON_PICKER_ICON},
-	(MenuEntry){.name = "色彩模式", 	.dataUint = ICON_PICKER_COLOR_MODE},
-	(MenuEntry){.name = "位置 X", 		.dataUint = ICON_PICKER_X},
-	(MenuEntry){.name = "位置 Y", 		.dataUint = ICON_PICKER_Y}};
+	(MenuEntry){.name = "图标", .desc = "选择图标图案", 		.dataUint = ICON_PICKER_ICON},
+	(MenuEntry){.name = "色彩模式", .desc = "选择图标色彩", 	.dataUint = ICON_PICKER_COLOR_MODE},
+	(MenuEntry){.name = "位置 X", .desc = "调整图标横向位置", 		.dataUint = ICON_PICKER_X},
+	(MenuEntry){.name = "位置 Y", .desc = "调整图标纵向位置", 		.dataUint = ICON_PICKER_Y}};
 static struct Menu menu_remap_emu_icon_draw = (Menu){
 	.id = MENU_REMAP_EMU_ICON_DRAW_ID,
 	.parent = MENU_REMAP_EMU_ICON_ACTIONS_ID,
 	.name = "绘制图标",
-	.footer = 	"$U$u移动 $<$>切换 ${$}加快       $X返回 $:关闭",
+	.footer = 	"$U$u移动 $<$>切换 ${$}加快 $X返回 $:关闭",
 	.onInput = onInput_remapEmuIconDraw,
 	.onButton = onButton_remapEmuIconDraw,
 	.onDraw = onDraw_remapEmuIconDraw,
@@ -954,7 +954,7 @@ static struct Menu menu_remap_emu_icon_draw = (Menu){
 	.entries = menu_remap_emu_icon_draw_entries};
 
 static struct MenuEntry menu_remap_emu_icon_remove_entries[] = {
-	(MenuEntry){.name = "图标", 		.dataUint = ICON_PICKER_ICON}};
+	(MenuEntry){.name = "图标", .desc = "选择要绘制的图标图案", 		.dataUint = ICON_PICKER_ICON}};
 static struct Menu menu_remap_emu_icon_remove = (Menu){
 	.id = MENU_REMAP_EMU_ICON_REMOVE_ID,
 	.parent = MENU_REMAP_EMU_ICON_ACTIONS_ID,
@@ -966,20 +966,20 @@ static struct Menu menu_remap_emu_icon_remove = (Menu){
 	.entries = menu_remap_emu_icon_remove_entries};
 
 static struct MenuEntry menu_remap_emu_remapsv_entries[] = {
-	// (MenuEntry){.name = "摇杆宽域模式", 	.icn = ICON_LS_UP,			.dataUint = PR_AN_MODE_WIDE},
-	(MenuEntry){.name = "绘制触摸", 			.icn = ICON_TOUCH,			.dataUint = PR_TO_DRAW_POINT},
-	(MenuEntry){.name = "绘制滑动", 			.icn = ICON_SWIPE,			.dataUint = PR_TO_DRAW_SWIPE},
-	(MenuEntry){.name = "绘制智能滑动", 	.icn = ICON_SWIPE,			.dataUint = PR_TO_DRAW_SMART_SWIPE},
-	(MenuEntry){.name = "原生绘制触摸", 	.icn = ICON_TOUCH,			.dataUint = PR_TO_DRAW_NATIVE},
-	(MenuEntry){.name = "互换触摸板", 		.icn = ICON_BT,				.dataUint = PR_TO_SWAP},
-	(MenuEntry){.name = "互换 $[$]<>${$}", 		.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_SWAP_BUTTONS},
-	(MenuEntry){.name = "虚拟 PS4 手柄", 			.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_EMULATE_DS4},
-	(MenuEntry){.name = "PS4 体感", 			.icn = ICON_GY_ROLLLEFT,	.dataUint = PR_GY_DS4_MOTION},
-	(MenuEntry){.name = "死区带宽", 			.icn = ICON_GY_ROLLRIGHT,	.dataUint = PR_GY_DEADBAND}};
+	// (MenuEntry){.name = "摇杆宽域模式", .desc = "扩大摇杆模拟范围", 	.icn = ICON_LS_UP,			.dataUint = PR_AN_MODE_WIDE},
+	(MenuEntry){.name = "绘制触摸", .desc = "显示模拟的触摸点", 			.icn = ICON_TOUCH,			.dataUint = PR_TO_DRAW_POINT},
+	(MenuEntry){.name = "绘制滑动", .desc = "显示模拟的滑动", 			.icn = ICON_SWIPE,			.dataUint = PR_TO_DRAW_SWIPE},
+	(MenuEntry){.name = "绘制智能滑动", .desc = "按方向显示智能滑动", 	.icn = ICON_SWIPE,			.dataUint = PR_TO_DRAW_SMART_SWIPE},
+	(MenuEntry){.name = "原生绘制触摸", .desc = "用原生方式绘制触摸", 	.icn = ICON_TOUCH,			.dataUint = PR_TO_DRAW_NATIVE},
+	(MenuEntry){.name = "互换触摸板", .desc = "交换前后触摸板", 		.icn = ICON_BT,				.dataUint = PR_TO_SWAP},
+	(MenuEntry){.name = "互换 $[$]<>${$}", .desc = "交换方向键与左摇杆", 		.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_SWAP_BUTTONS},
+	(MenuEntry){.name = "虚拟 PS4 手柄", .desc = "模拟一个 PS4 手柄", 			.icn = ICON_BTN_DS4TOUCH,	.dataUint = PR_CO_EMULATE_DS4},
+	(MenuEntry){.name = "PS4 体感", .desc = "为虚拟手柄提供体感", 			.icn = ICON_GY_ROLLLEFT,	.dataUint = PR_GY_DS4_MOTION},
+	(MenuEntry){.name = "死区带宽", .desc = "设置摇杆死区带宽", 			.icn = ICON_GY_ROLLRIGHT,	.dataUint = PR_GY_DEADBAND}};
 static struct Menu menu_remap_emu_remapsv = (Menu){
 	.id = MENU_REMAP_EMU_REMAPSV_ID, 
 	.name = "$! 兼容配置选项",
-	.footer = 	"$C选择                 $X返回 $:关闭",
+	.footer = 	"$C选择 $X返回 $:关闭",
 	.onButton = onButton_remapEmuActions,
 	.num = SIZE(menu_remap_emu_remapsv_entries),
 	.entries = menu_remap_emu_remapsv_entries};
@@ -993,11 +993,15 @@ void onBuild_remap(Menu* m){
 	for (int i = 0; i < profile.remapsNum; i++){
 		menu_remap_entries[idx].dataUint = i;
 		menu_remap_entries[idx].name = "";
+		menu_remap_entries[idx].desc = "选中后可用 $S 禁用、$; 移除该规则";
+		menu_remap_entries[idx].descBuf = NULL;
 		idx++;
 	}
 	for (int i = 0; i < MENU_REMAP_NUM; i++){
 		menu_remap_entries[idx].dataUint = menu_remap_entries_def[i].dataUint;
 		menu_remap_entries[idx].name = menu_remap_entries_def[i].name;
+		menu_remap_entries[idx].desc = menu_remap_entries_def[i].desc;
+		menu_remap_entries[idx].descBuf = NULL;
 		idx++;
 	}
 }

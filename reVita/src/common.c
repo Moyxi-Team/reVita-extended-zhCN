@@ -131,3 +131,12 @@ int floorSqrt(int x) {
     } 
     return i - 1; 
 } 
+
+/* ---- 供 -O3 内建优化所需的 stpcpy（kernel libc 未导出该符号）---- */
+char* stpcpy(char* dst, const char* src){
+	while ((*dst = *src) != '\0'){
+		dst++;
+		src++;
+	}
+	return dst;
+}
